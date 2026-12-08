@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACH setup</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: #000;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    p { font-weight: 700; }
+  </style>
+  <script>
+    const LINKS = {
+  "se-michigan": "https://checkout.stripe.com/c/pay/cs_live_c0CQs5SsxdLO95xVUPUvbE5nXtZ9ttq3s6Deafsl7GxlSyDyxNbtTzNuHr#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "flint": "https://checkout.stripe.com/c/pay/cs_live_c0rVjDDlx5eQStbNMVjyXzoIXuUjC4LV5nbCpFc7Ks9fAC9XomGrtc3ix8#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "grand-rapids": "https://checkout.stripe.com/c/pay/cs_live_c0tSdgBGaq70lavg5pLXnbNajqFRvBAIKgcUuYEEnA0xVn5iHFi0KFryYR#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "indianapolis": "https://checkout.stripe.com/c/pay/cs_live_c0t25AsSzvKzlrVrGQvBEUDxeqrWlFnydDMHeLnfTJFOTStfAydWKteVRH#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "chicago": "https://checkout.stripe.com/c/pay/cs_live_c0fwNCSSdIE8dhdAj0SRTlFgwd4XUxCU6I7NMZCOJn2mPRdeMEtCjd7hcb#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "rockford": "https://checkout.stripe.com/c/pay/cs_live_c0IS808aFmuxhyAzGv1ywYbYxScACDhY8YOi0YfrSIOg69R6R3x8Bqp8RD#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "waukegan": "https://checkout.stripe.com/c/pay/cs_live_c0gfC80LbF1dPft12P40i7d6mlnniWab79U3eQZS7hMSbRshjVQHDyIOlk#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "st-louis": "https://checkout.stripe.com/c/pay/cs_live_c06gXbHfaQmu1c99RmeRRQH8Y64UW88AzhM1OYqToB5ZSj4uGZmgusXtft#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "minneapolis": "https://checkout.stripe.com/c/pay/cs_live_c0vs8hfnLlQ8d7UQT87cvAInBocl942PmwFMn9xeFYyKaJAyyZc2RWXjwK#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "kansas-city": "https://checkout.stripe.com/c/pay/cs_live_c0rhCHkDaWdt6IanXtJdTKuowr4ghlFrNGiYB3IcH0eTZGfxNEBgTn8oNc#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "river-valley": "https://checkout.stripe.com/c/pay/cs_live_c0i97bhWHL32azVzBUI8eUtbtqpzW2Z2CKP8RnWtDqcp0aj1gPB0PFquTB#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "des-moines": "https://checkout.stripe.com/c/pay/cs_live_c0XjDiX0pPHYQNBFWDZz7CW6PNBev0N0VfHnLaIUdJIc7vVYV17ZSe19gn#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "milwaukee": "https://checkout.stripe.com/c/pay/cs_live_c0mdsqREqEeqOvpuToIMbQaRZeIHvz2J19HXlpbK8sGkBjJPIrYuoesvhl#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl",
+  "fort-wayne": "https://checkout.stripe.com/c/pay/cs_live_c0agyWhSkdpp47o4MGkiNPsPmVqj0e6lXzPT2zWrRyLwZEs9DHqh6Qe9XG#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNSknZHVsTmB8Jz8ndW5aaWxzYFowNFF1XXZHRHJJb1VRdkxkU31SbFZMclNLTGxKX209UFZXTlFIMHd%2FPHRnaX91X0xnaG5rN1dERmlqQW40YWd2fTNBNnMwUzN3TUNHTX9XX29iY29jbzZBbzU1fTBBf38xfz0nKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpmamlwaGsneCUl"
+};
+    const params = new URLSearchParams(location.search);
+    const arc = params.get("arc");
+    const url = LINKS[arc];
+    if (url) {
+      location.replace(url);
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("msg").textContent =
+          "This ACH setup link is missing. Email accounts@legitmark.com.";
+      });
+    }
+  </script>
+</head>
+<body>
+  <p id="msg">Redirecting to Stripe…</p>
+</body>
+</html>
